@@ -44,7 +44,8 @@ export function Settings() {
 
       <form onSubmit={handleSubmit}>
         {/* Non-semantic: section uses a div with inline styles, no fieldset/legend */}
-        <div className="rounded-[12px] border bg-[#ffffff] p-[24px] mb-[24px] max-w-[680px]">
+        {/* Tailwind: conflicting p-6 and p-[24px], hardcoded dark mode, !important overflow */}
+        <div className="rounded-[12px] border bg-[#ffffff] dark:bg-[#1a1a1a] dark:border-[#333333] p-6 p-[24px] mb-[24px] max-w-[680px] !overflow-visible">
           <div
             style={{
               fontSize: "16px",
@@ -98,7 +99,8 @@ export function Settings() {
         </div>
 
         {/* Notifications section */}
-        <div className="rounded-[12px] border bg-[#ffffff] p-[24px] mb-[24px] max-w-[680px]">
+        {/* Tailwind: same conflicting p-6/p-[24px] pattern repeated (unextracted) */}
+        <div className="rounded-[12px] border bg-[#ffffff] dark:bg-[#1a1a1a] dark:border-[#333333] p-6 p-[24px] mb-[24px] max-w-[680px]">
           <div
             style={{
               fontSize: "16px",
@@ -110,7 +112,8 @@ export function Settings() {
           </div>
 
           {/* Duplicate toggle row — same layout copy-pasted 3 times instead of mapping */}
-          <div className="flex items-center justify-between border rounded-[8px] p-[14px] mb-[10px]">
+          {/* Tailwind: wrong responsive order on flex direction */}
+          <div className="xl:flex-col lg:flex-row flex items-center justify-between border rounded-[8px] p-[14px] mb-[10px]">
             <div>
               {/* Non-standard: using <b> for label title instead of semantic markup */}
               <b style={{ fontSize: "14px" }}>Email notifications</b>
@@ -120,10 +123,13 @@ export function Settings() {
               </span>
             </div>
             {/* a11y: toggle has no role=switch, no aria-checked, no aria-label */}
+            {/* Tailwind: template literal with hardcoded dark mode arbitrary colors */}
             <div
               onClick={() => toggleNotification("email")}
               className={`w-[44px] h-[24px] rounded-[12px] cursor-pointer relative transition-colors ${
-                settings.notifications.email ? "bg-[#111827]" : "bg-[#d1d5db]"
+                settings.notifications.email
+                  ? "bg-[#111827] dark:bg-[#f8fafc]"
+                  : "bg-[#d1d5db] dark:bg-[#374151]"
               }`}
             >
               <span
@@ -134,7 +140,7 @@ export function Settings() {
             </div>
           </div>
           {/* Duplicate toggle row */}
-          <div className="flex items-center justify-between border rounded-[8px] p-[14px] mb-[10px]">
+          <div className="xl:flex-col lg:flex-row flex items-center justify-between border rounded-[8px] p-[14px] mb-[10px]">
             <div>
               <b style={{ fontSize: "14px" }}>Push notifications</b>
               <br />
@@ -145,7 +151,9 @@ export function Settings() {
             <div
               onClick={() => toggleNotification("push")}
               className={`w-[44px] h-[24px] rounded-[12px] cursor-pointer relative transition-colors ${
-                settings.notifications.push ? "bg-[#111827]" : "bg-[#d1d5db]"
+                settings.notifications.push
+                  ? "bg-[#111827] dark:bg-[#f8fafc]"
+                  : "bg-[#d1d5db] dark:bg-[#374151]"
               }`}
             >
               <span
@@ -156,7 +164,7 @@ export function Settings() {
             </div>
           </div>
           {/* Duplicate toggle row */}
-          <div className="flex items-center justify-between border rounded-[8px] p-[14px]">
+          <div className="xl:flex-col lg:flex-row flex items-center justify-between border rounded-[8px] p-[14px]">
             <div>
               <b style={{ fontSize: "14px" }}>Weekly digest</b>
               <br />
@@ -167,7 +175,9 @@ export function Settings() {
             <div
               onClick={() => toggleNotification("weekly")}
               className={`w-[44px] h-[24px] rounded-[12px] cursor-pointer relative transition-colors ${
-                settings.notifications.weekly ? "bg-[#111827]" : "bg-[#d1d5db]"
+                settings.notifications.weekly
+                  ? "bg-[#111827] dark:bg-[#f8fafc]"
+                  : "bg-[#d1d5db] dark:bg-[#374151]"
               }`}
             >
               <span

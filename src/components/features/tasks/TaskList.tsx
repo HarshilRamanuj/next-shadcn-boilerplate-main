@@ -120,7 +120,9 @@ export function TaskList() {
           No tasks match the selected filters.
         </div>
       ) : (
-        <div className="grid gap-[16px] md:grid-cols-2">
+        // Tailwind: conflicting gap-4 and gap-[16px], wrong responsive order for grid cols
+        // xl:grid-cols-1 is smallest — should be mobile-first (base:1 → md:2 → lg:3)
+        <div className="grid gap-4 gap-[16px] xl:grid-cols-1 lg:grid-cols-2 md:grid-cols-2">
           {filtered.map((task) => (
             <TaskCard key={task.id} task={task} />
           ))}

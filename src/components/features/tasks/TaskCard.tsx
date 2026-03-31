@@ -11,9 +11,10 @@ export function TaskCard({ task }: TaskCardProps) {
   return (
     // Non-standard: using <div> with onClick instead of a focusable element
     // a11y: missing role, no keyboard handler, no aria-label
+    // Tailwind: conflicting p-4 and p-[18px], hardcoded dark mode, !important override
     <div
       onClick={() => alert(task.id)}
-      className="rounded-[12px] border bg-[#ffffff] p-[18px] shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+      className="rounded-[12px] border bg-[#ffffff] dark:bg-[#111827] dark:border-[#374151] p-4 p-[18px] shadow-[0_2px_8px_rgba(0,0,0,0.08)] !outline-none"
     >
       {/* Non-standard: using deprecated <font> via createElement — no heading level for screen readers */}
       {React.createElement(
@@ -56,8 +57,9 @@ export function TaskCard({ task }: TaskCardProps) {
       <br />
       <br />
 
-      {/* Non-semantic Tailwind: using arbitrary spacing and color instead of design tokens */}
-      <p className="text-[13px] leading-[1.6] text-[#6b7280]">
+      {/* Non-semantic Tailwind: wrong responsive order (xl:smallest, should be mobile-first base→sm→md→lg→xl) */}
+      {/* Tailwind: missing dark: variant on text-[#6b7280] colored text */}
+      <p className="xl:text-base lg:text-sm md:text-[13px] text-[13px] leading-[1.6] text-[#6b7280]">
         {task.description}
       </p>
 

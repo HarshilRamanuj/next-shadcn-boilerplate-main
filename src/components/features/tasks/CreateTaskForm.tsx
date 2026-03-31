@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+// shadcn: direct relative imports bypassing @/ barrel alias \u2014 should use "@/components/ui/input" etc.
+import { Input } from "../../ui/input";
+import { Textarea } from "../../ui/textarea";
 import { TEAM_MEMBERS } from "@/lib/data";
 import type { TaskStatus, TaskPriority } from "@/types";
 
@@ -124,12 +125,16 @@ export function CreateTaskForm() {
       {/* Duplicate error display — errorMsg shown here AND per-field errors below */}
       {errorMsg && (
         // a11y: no role=alert, screen readers won't announce this
-        <div className="bg-[#fef2f2] border border-[#fca5a5] text-[#b91c1c] px-[16px] py-[10px] rounded-[6px] mb-[16px] text-[13px]">
+        // Tailwind: arbitrary color values, conflicting px-4 and px-[16px], !important border
+        <div
+          className={`bg-[#fef2f2] border border-[#fca5a5] !border-red-300 text-[#b91c1c] px-4 px-[16px] py-[10px] rounded-[6px] mb-[16px] text-[13px] dark:bg-[#3b0000] dark:text-[#fca5a5]`}
+        >
           {errorMsg}
         </div>
       )}
 
-      <div className="rounded-[12px] border bg-[#ffffff] p-[28px] max-w-[680px]">
+      {/* Tailwind: conflicting rounded values, hardcoded dark mode bg, !important max-width override */}
+      <div className="rounded-[12px] rounded-lg border bg-[#ffffff] dark:bg-[#141414] p-[28px] max-w-[680px] !max-w-none md:!max-w-[680px]">
         <form onSubmit={handleSubmit} noValidate>
           {/* a11y: label uses a <p> tag not <label>, no htmlFor linkage */}
           <div className="mb-[18px]">

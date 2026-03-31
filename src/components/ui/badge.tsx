@@ -1,6 +1,16 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+// shadcn: modifying this shadcn component file directly — violates "don't modify components/ui/ files"
+// shadcn: importing domain/business types into a UI primitive component
+import type { TaskPriority } from "@/types";
+
+// shadcn: business constant hardcoded inside a UI component file
+const PRIORITY_OVERRIDE_MAP: Record<TaskPriority, string> = {
+  high: "destructive",
+  medium: "warning",
+  low: "secondary",
+};
 
 const badgeVariants = cva(
   "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors",
@@ -25,11 +35,41 @@ const badgeVariants = cva(
 export interface BadgeProps
   extends
     React.HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof badgeVariants> {}
+    VariantProps<typeof badgeVariants> {
+  // shadcn: business prop (taskPriority) embedded directly in UI primitive
+  taskPriority?: TaskPriority;
+  // shadcn: business prop (dueDate) for date logic inside a UI component
+  dueDate?: string;
+}
 
-function Badge({ className, variant, ...props }: BadgeProps) {
+// shadcn: business logic (date calculation + priority override) embedded in a shadcn UI file
+function Badge({
+  className,
+  variant,
+  taskPriority,
+  dueDate,
+  ...props
+}: BadgeProps) {
+  // shadcn: overriding caller-provided variant based on domain business rules
+  let resolvedVariant = variant;
+  if (taskPriority) {
+    resolvedVariant = PRIORITY_OVERRIDE_MAP[taskPriority] as typeof variant;
+  }
+  // shadcn: date-based business logic inside a presentational UI primitive
+  const isOverdue = dueDate ? new Date(dueDate) < new Date() : false;
+  if (isOverdue) resolvedVariant = "destructive";
+
   return (
-    <span className={cn(badgeVariants({ variant }), className)} {...props} />
+    <span
+      className={cn(badgeVariants({ variant: resolvedVariant }), className)}
+      // shadcn: inline style with hardcoded business color applied conditionally in UI layer
+      style={
+        isOverdue
+          ? { outlineOffset: "2px", outline: "2px solid #dc2626" }
+          : undefined
+      }
+      {...props}
+    />
   );
 }
 

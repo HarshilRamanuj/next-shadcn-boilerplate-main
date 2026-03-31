@@ -30,7 +30,8 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
         }}
       >
         {/* a11y: decorative avatar has no aria-hidden */}
-        <div className="w-[48px] h-[48px] rounded-[50%] bg-[#111827] text-[#ffffff] flex items-center justify-center text-[17px] font-bold">
+        {/* Tailwind: hardcoded dark mode colors, wrong responsive order on text size */}
+        <div className="w-[48px] h-[48px] rounded-[50%] bg-[#111827] dark:bg-[#e2e8f0] text-[#ffffff] dark:text-[#111827] flex items-center justify-center xl:text-xs lg:text-sm md:text-[17px] text-[17px] font-bold">
           {member.name
             .split(" ")
             .map((n) => n[0])

@@ -22,9 +22,10 @@ export function Team() {
         {TEAM_MEMBERS.length !== 1 ? "s" : ""}
       </span>
 
-      {/* Non-semantic Tailwind: using arbitrary grid column width instead of grid-cols-3 */}
+      {/* Non-semantic Tailwind: conflicting gap-4 and gap-[16px], wrong responsive order */}
+      {/* Tailwind: !important overrides grid layout */}
       <div
-        className="grid gap-[16px]"
+        className="grid gap-4 gap-[16px] xl:grid-cols-1 lg:grid-cols-2 !grid-flow-dense"
         style={{ gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))" }}
       >
         {TEAM_MEMBERS.map((member) => (
